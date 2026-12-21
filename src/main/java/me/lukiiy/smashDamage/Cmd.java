@@ -36,7 +36,7 @@ public class Cmd {
 
         main.then(Commands.literal("set")
                 .then(Commands.argument("entity", ArgumentTypes.entity())
-                        .then(Commands.argument("value", DoubleArgumentType.doubleArg(0, 999.9))
+                        .then(Commands.argument("value", DoubleArgumentType.doubleArg(0))
                                 .executes(it -> handle(it, it.getArgument("value", Double.class)))))
         );
 

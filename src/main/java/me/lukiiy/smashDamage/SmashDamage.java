@@ -50,12 +50,17 @@ public final class SmashDamage extends JavaPlugin implements Listener {
     }
 
     // API??
+    public double getMaxPercent() {
+        double max = getConfig().getDouble("maxPercent", 999.9);
+        return Double.isFinite(max) && max >= 0 ? max : 999.9;
+    }
+
     public void setFatigue(@NotNull Damageable entity, double value) {
-        entity.getPersistentDataContainer().set(fatigueKey, PersistentDataType.DOUBLE, Math.clamp(value, 0, 999.9));
+        entity.getPersistentDataContainer().set(fatigueKey, PersistentDataType.DOUBLE, Math.clamp(value, 0, getMaxPercent()));
     }
 
     public double getFatigue(@NotNull Damageable entity) {
-        return entity.getPersistentDataContainer().getOrDefault(fatigueKey, PersistentDataType.DOUBLE, 0.0);
+        return Math.clamp(entity.getPersistentDataContainer().getOrDefault(fatigueKey, PersistentDataType.DOUBLE, 0.0), 0, getMaxPercent());
     }
 
     public void displayFatigue(Damageable entity) {
@@ -140,7 +145,8 @@ public final class SmashDamage extends JavaPlugin implements Listener {
         Damageable entity = e.getEntity();
 
         if (entity instanceof Boss) return;
-        e.setKnockback(e.getKnockback().multiply(getFatigue(entity) / 75 * getConfig().getDouble("multiplier.knockback")));
+        double effectiveFatigue = Math.max(0, getFatigue(entity) + getConfig().getDouble("knockbackPercentOffset"));
+        e.setKnockback(e.getKnockback().multiply(effectiveFatigue / 75 * getConfig().getDouble("multiplier.knockback")));
     }
 
     @EventHandler

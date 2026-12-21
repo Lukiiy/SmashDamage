@@ -10,4 +10,4 @@ Smash Bros. fatigue/knockback thingy but for Minecraft!??!?
 | `/smashdamage get {entity}`          | Gets an entity's fatigue value | smashdamage.cmd |
 | `/smashdamage set {entity} {number}` | Sets an entity's fatigue value | smashdamage.cmd |
 
-> Psst! The {number} in the set command must be between _0_ and _999.9_!
+> Psst! The {number} in the set command must be between _0_ and your config's `maxPercent`!

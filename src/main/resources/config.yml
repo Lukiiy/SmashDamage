@@ -1,3 +1,6 @@
+maxPercent: 999.9
+knockbackPercentOffset: 0
+
 pulverizing:
   # set effect to 0 to disable pulverizing.
   effect: 121
