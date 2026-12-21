@@ -5,6 +5,7 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -135,7 +136,7 @@ public final class SmashDamage extends JavaPlugin implements Listener {
         }, null, 1, 10L);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void kb(EntityKnockbackByEntityEvent e) {
         Damageable entity = e.getEntity();
 
@@ -151,9 +152,10 @@ public final class SmashDamage extends JavaPlugin implements Listener {
         if (fatigue != 0) e.getTransformedEntities().forEach(it -> setFatigue((Damageable) it, fatigue));
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void damage(EntityDamageEvent e) {
         if (!(e.getEntity() instanceof Damageable entity) || entity instanceof Boss) return;
+        if (entity.isInvulnerable() || entity instanceof Player player && player.getGameMode().isInvulnerable()) return;
         double add = e.getFinalDamage() * getConfig().getDouble("multiplier.damageAddition") + random.nextDouble(0, 5);
 
         if (e instanceof EntityDamageByEntityEvent hasEntity) if (hasEntity.isCritical()) add = add * getConfig().getDouble("multiplier.critical");
